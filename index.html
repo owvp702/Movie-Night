@@ -38,10 +38,13 @@ body {
   line-height: 1.45;
   min-height: 100%;
 }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 64px; display: flex; flex-direction: column; gap: 22px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 22px; }
+.stack { display: flex; flex-direction: column; gap: 18px; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+a { color: var(--gold); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
 
 /* Marquee header */
 .marquee {
@@ -57,25 +60,17 @@ button { cursor: pointer; }
 .marquee h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 46px); line-height: 1; margin: 0; color: var(--gold); letter-spacing: .02em; }
 .marquee p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
 .tabs { display: flex; gap: 8px; }
-.tab {
-  background: transparent; border: 1.5px solid var(--velvet-line); border-radius: 999px;
-  padding: 8px 16px; font-weight: 600; color: var(--muted);
-}
+.tab { background: transparent; border: 1.5px solid var(--velvet-line); border-radius: 999px; padding: 8px 16px; font-weight: 600; color: var(--muted); }
 .tab[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 
-/* Filters */
+/* Panels and filters */
 .panel { background: var(--velvet-2); border: 1px solid var(--velvet-line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .label { font-family: var(--condensed); text-transform: uppercase; letter-spacing: .08em; font-size: 15px; color: var(--muted); min-width: 64px; }
-.chip {
-  background: transparent; border: 1.5px solid var(--velvet-line); border-radius: 999px;
-  padding: 5px 12px; font-size: 14.5px; font-weight: 500; color: var(--text);
-}
+.chip { background: transparent; border: 1.5px solid var(--velvet-line); border-radius: 999px; padding: 5px 12px; font-size: 14.5px; font-weight: 500; color: var(--text); }
 .chip:hover { border-color: var(--gold); }
 .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
-select {
-  background: #1c070f; border: 1.5px solid var(--velvet-line); border-radius: 8px; padding: 6px 10px;
-}
+select, input[type="search"], input[type="text"] { background: #1c070f; border: 1.5px solid var(--velvet-line); border-radius: 8px; padding: 8px 10px; }
 .link { background: none; border: 0; padding: 0; color: var(--gold); text-decoration: underline; font-size: 14.5px; }
 
 /* Picks toolbar */
@@ -83,37 +78,38 @@ select {
 .seg { display: inline-flex; border: 1.5px solid var(--gold); border-radius: 8px; overflow: hidden; }
 .seg button { background: transparent; border: 0; padding: 8px 14px; font-weight: 600; color: var(--gold); }
 .seg button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
-.count { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .btn { background: var(--red); border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; color: #fff; }
 .btn:hover { filter: brightness(1.1); }
-.note { margin: 0; padding: 10px 14px; border-left: 4px solid var(--gold); background: #1c070f; border-radius: 0 8px 8px 0; color: var(--text); font-size: 15px; }
+.note { margin: 0; padding: 10px 14px; border-left: 4px solid var(--gold); background: #1c070f; border-radius: 0 8px 8px 0; font-size: 15px; }
+.note.bad { border-left-color: #ff6b6b; }
 
 /* Tickets */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
 .ticket {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 66px;
+  position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) 58px;
   background: linear-gradient(180deg, var(--paper), var(--paper-2));
-  color: var(--ink); border-radius: 8px; min-height: 168px;
+  color: var(--ink); border-radius: 8px; min-height: 176px;
   box-shadow: 0 6px 0 rgba(0,0,0,.28);
 }
-.ticket::before, .ticket::after {
-  content: ""; position: absolute; right: 57px; width: 18px; height: 18px; border-radius: 50%; background: var(--velvet);
-}
+.ticket::before, .ticket::after { content: ""; position: absolute; right: 49px; width: 18px; height: 18px; border-radius: 50%; background: var(--velvet); }
 .ticket::before { top: -9px; } .ticket::after { bottom: -9px; }
 .ticket.new { animation: deal .38s cubic-bezier(.2,.8,.3,1); }
 @keyframes deal { from { transform: translateY(-14px) rotate(-2deg); opacity: .2; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ticket.new { animation: none; } }
-.t-main { padding: 14px 14px 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.t-poster { width: 96px; height: 100%; min-height: 144px; object-fit: cover; border-radius: 8px 0 0 8px; background: var(--paper-2); display: block; }
+.t-main { padding: 12px 12px 12px 14px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .t-reason { margin: 0; font-size: 13px; font-weight: 600; color: var(--red); }
-.t-title { margin: 0; font-family: var(--condensed); font-weight: 600; font-size: 25px; line-height: 1.08; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; overflow-wrap: anywhere; }
-.t-genres { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+.t-title { margin: 0; font-family: var(--condensed); font-weight: 600; font-size: 23px; line-height: 1.08; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; overflow-wrap: anywhere; }
+.t-genres { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.t-over { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .t-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .t-btn { border-radius: 6px; padding: 7px 12px; font-weight: 600; font-size: 14.5px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); }
 .t-btn.ghost { background: transparent; color: var(--ink); }
 .t-ask { font-size: 14.5px; font-weight: 600; }
 .t-stub { border-left: 2px dashed var(--ink-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px 0; }
-.t-year { writing-mode: vertical-rl; font-family: var(--condensed); font-size: 26px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
-.t-rated { font-size: 12px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 5px; }
+.t-year { writing-mode: vertical-rl; font-family: var(--condensed); font-size: 25px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.t-score { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.t-score b { display: block; font-size: 15px; }
 .ticket.empty { grid-template-columns: 1fr; background: transparent; border: 2px dashed var(--velvet-line); box-shadow: none; color: var(--muted); place-items: center; text-align: center; padding: 16px; }
 .ticket.empty::before, .ticket.empty::after { display: none; }
 
@@ -130,7 +126,7 @@ select {
 /* Seen view */
 h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; color: var(--gold); }
 .sub { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
-#search { width: 100%; max-width: 420px; background: #1c070f; border: 1.5px solid var(--velvet-line); border-radius: 8px; padding: 9px 12px; }
+#search, #key { width: 100%; max-width: 460px; }
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 10px 0; border-top: 1px solid var(--velvet-line); }
 .list li:first-child { border-top: 0; }
@@ -141,8 +137,11 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; 
 .bar { height: 10px; background: #1c070f; border-radius: 5px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--gold); border-radius: 5px; }
 .bars .num { color: var(--muted); font-variant-numeric: tabular-nums; }
-[hidden] { display: none !important; }
-@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } .label { min-width: 100%; } }
+ol.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; max-width: 65ch; }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--velvet-line); padding-top: 16px; }
+footer img { height: 14px; width: auto; }
+@media (max-width: 420px) { .label { min-width: 100%; } }
 </style>
 </head>
 <body>
@@ -151,35 +150,54 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; 
   <header class="marquee">
     <div>
       <h1>Movie Night</h1>
-      <p>Six random picks. Rate what you've seen and the picks get smarter.</p>
+      <p>Six picks from thousands of movies. Rate what you've seen and the picks get smarter.</p>
     </div>
-    <nav class="tabs" aria-label="Views">
+    <nav class="tabs" aria-label="Views" id="tabs">
       <button class="tab" data-view="picks" id="tab-picks">Picks</button>
       <button class="tab" data-view="seen" id="tab-seen">Seen</button>
     </nav>
   </header>
 
+  <!-- FIRST-TIME SETUP: asks for the movie database key -->
+  <main id="view-setup" class="stack" hidden>
+    <form class="panel" id="key-form">
+      <div>
+        <h2>Connect the movie database</h2>
+        <p class="sub">This app gets its movies from TMDB, a free online movie database. It needs your personal key to ask for them.</p>
+      </div>
+      <ol class="steps">
+        <li>Create a free account at <a href="https://www.themoviedb.org/signup">themoviedb.org</a>.</li>
+        <li>Open your account Settings, choose API, and request a key for personal use.</li>
+        <li>Copy the API Key and paste it here.</li>
+      </ol>
+      <input id="key" type="text" placeholder="Paste your TMDB API key" autocomplete="off" spellcheck="false" aria-label="TMDB API key">
+      <p class="note bad" id="key-error" hidden></p>
+      <div><button class="btn" type="button" data-act="save-key">Save key and start</button></div>
+      <p class="sub">The key is saved only in this browser. It is not stored in the app's code.</p>
+    </form>
+  </main>
+
   <!-- PICKS VIEW -->
-  <main id="view-picks" style="display:flex;flex-direction:column;gap:18px">
+  <main id="view-picks" class="stack" hidden>
     <section class="panel" aria-label="Filters" id="filters"></section>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="How to pick">
         <button data-mode="random" id="mode-random">Random</button>
         <button data-mode="foryou" id="mode-foryou">For you</button>
       </div>
-      <span class="count" id="count"></span>
       <button class="btn" data-act="deal" id="deal">Deal six new picks</button>
     </div>
     <p class="note" id="note" hidden></p>
+    <p class="note bad" id="error" hidden></p>
     <section class="grid" id="picks" aria-label="Tonight's picks"></section>
   </main>
 
   <!-- SEEN VIEW -->
-  <main id="view-seen" class="on-dark" style="display:flex;flex-direction:column;gap:18px" hidden>
+  <main id="view-seen" class="stack on-dark" hidden>
     <section class="panel">
       <div>
         <h2>Rate a movie you've seen</h2>
-        <p class="sub">Search the catalog and tap a star. Every rating sharpens your suggestions.</p>
+        <p class="sub">Search for any movie and tap a star. Every rating sharpens your suggestions.</p>
       </div>
       <input id="search" type="search" placeholder="Type a title, like Jaws" autocomplete="off" aria-label="Search movies">
       <ul class="list" id="results"></ul>
@@ -197,320 +215,55 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 0; 
     </section>
   </main>
 
+  <footer>
+    <img src="tmdb-logo.svg" alt="TMDB" onerror="this.remove()">
+    <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    <button type="button" class="link" data-act="change-key" id="change-key">Change API key</button>
+  </footer>
+
 </div>
 
 <script>
 /* =========================================================
-   1. THE CATALOG
-   One movie per line:  Title | Year | Genres | Rating
-   To add a movie, add a line in the same format.
+   1. SETTINGS
    ========================================================= */
-const RAW = [
-"The Godfather|1972|Crime,Drama|R",
-"The Godfather Part II|1974|Crime,Drama|R",
-"The Shawshank Redemption|1994|Drama|R",
-"The Dark Knight|2008|Action,Crime,Thriller|PG-13",
-"Batman Begins|2005|Action,Crime|PG-13",
-"Batman|1989|Action,Crime|PG-13",
-"The Batman|2022|Action,Crime,Mystery|PG-13",
-"Pulp Fiction|1994|Crime,Drama|R",
-"Forrest Gump|1994|Drama,Romance|PG-13",
-"Inception|2010|Action,Sci-Fi,Thriller|PG-13",
-"The Matrix|1999|Action,Sci-Fi|R",
-"Goodfellas|1990|Crime,Drama|R",
-"Se7en|1995|Crime,Mystery,Thriller|R",
-"The Silence of the Lambs|1991|Crime,Thriller,Horror|R",
-"Star Wars|1977|Action,Adventure,Sci-Fi|PG",
-"The Empire Strikes Back|1980|Action,Adventure,Sci-Fi|PG",
-"Return of the Jedi|1983|Action,Adventure,Sci-Fi|PG",
-"Raiders of the Lost Ark|1981|Action,Adventure|PG",
-"Indiana Jones and the Last Crusade|1989|Action,Adventure|PG-13",
-"Jurassic Park|1993|Adventure,Sci-Fi,Thriller|PG-13",
-"Jaws|1975|Thriller,Adventure|PG",
-"E.T. the Extra-Terrestrial|1982|Family,Sci-Fi|PG",
-"Close Encounters of the Third Kind|1977|Sci-Fi,Drama|PG",
-"Back to the Future|1985|Adventure,Comedy,Sci-Fi|PG",
-"The Terminator|1984|Action,Sci-Fi|R",
-"Terminator 2: Judgment Day|1991|Action,Sci-Fi|R",
-"Alien|1979|Horror,Sci-Fi|R",
-"Aliens|1986|Action,Sci-Fi,Horror|R",
-"Blade Runner|1982|Sci-Fi,Thriller|R",
-"Blade Runner 2049|2017|Sci-Fi,Drama|R",
-"Die Hard|1988|Action,Thriller|R",
-"Predator|1987|Action,Sci-Fi|R",
-"RoboCop|1987|Action,Sci-Fi|R",
-"Total Recall|1990|Sci-Fi,Action|R",
-"Mad Max: Fury Road|2015|Action,Adventure,Sci-Fi|R",
-"Gladiator|2000|Action,Drama|R",
-"Braveheart|1995|Action,Drama,War|R",
-"Saving Private Ryan|1998|Drama,War|R",
-"Schindler's List|1993|Drama,War|R",
-"Apocalypse Now|1979|Drama,War|R",
-"Full Metal Jacket|1987|Drama,War|R",
-"Dunkirk|2017|War,Thriller|PG-13",
-"1917|2019|War,Drama|R",
-"Hacksaw Ridge|2016|War,Drama|R",
-"Inglourious Basterds|2009|War,Drama|R",
-"Top Gun|1986|Action,Drama|PG",
-"Top Gun: Maverick|2022|Action,Drama|PG-13",
-"The Lord of the Rings: The Fellowship of the Ring|2001|Adventure,Fantasy|PG-13",
-"The Lord of the Rings: The Two Towers|2002|Adventure,Fantasy|PG-13",
-"The Lord of the Rings: The Return of the King|2003|Adventure,Fantasy|PG-13",
-"The Hobbit: An Unexpected Journey|2012|Adventure,Fantasy|PG-13",
-"Harry Potter and the Sorcerer's Stone|2001|Adventure,Family,Fantasy|PG",
-"Harry Potter and the Prisoner of Azkaban|2004|Adventure,Family,Fantasy|PG",
-"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe|2005|Adventure,Family,Fantasy|PG",
-"The Princess Bride|1987|Adventure,Comedy,Fantasy,Romance|PG",
-"Pirates of the Caribbean: The Curse of the Black Pearl|2003|Action,Adventure,Fantasy|PG-13",
-"Avatar|2009|Action,Adventure,Sci-Fi|PG-13",
-"Titanic|1997|Drama,Romance|PG-13",
-"The Avengers|2012|Action,Sci-Fi|PG-13",
-"Avengers: Endgame|2019|Action,Sci-Fi|PG-13",
-"Iron Man|2008|Action,Sci-Fi|PG-13",
-"Black Panther|2018|Action,Sci-Fi|PG-13",
-"Guardians of the Galaxy|2014|Action,Comedy,Sci-Fi|PG-13",
-"Thor: Ragnarok|2017|Action,Comedy,Sci-Fi|PG-13",
-"Captain America: The Winter Soldier|2014|Action,Sci-Fi,Thriller|PG-13",
-"Spider-Man 2|2004|Action,Sci-Fi|PG-13",
-"Spider-Man: No Way Home|2021|Action,Adventure,Sci-Fi|PG-13",
-"Spider-Man: Into the Spider-Verse|2018|Animation,Action,Family|PG",
-"Wonder Woman|2017|Action,Fantasy,War|PG-13",
-"Superman|1978|Action,Adventure,Sci-Fi|PG",
-"Logan|2017|Action,Drama,Sci-Fi|R",
-"Deadpool|2016|Action,Comedy|R",
-"John Wick|2014|Action,Thriller|R",
-"The Bourne Identity|2002|Action,Thriller|PG-13",
-"Casino Royale|2006|Action,Thriller|PG-13",
-"Skyfall|2012|Action,Thriller|PG-13",
-"Mission: Impossible - Fallout|2018|Action,Thriller|PG-13",
-"Speed|1994|Action,Thriller|R",
-"The Fugitive|1993|Action,Thriller,Mystery|PG-13",
-"Lethal Weapon|1987|Action,Crime,Comedy|R",
-"Beverly Hills Cop|1984|Action,Comedy,Crime|R",
-"Bad Boys|1995|Action,Comedy,Crime|R",
-"The Rock|1996|Action,Thriller|R",
-"Face/Off|1997|Action,Thriller,Sci-Fi|R",
-"Con Air|1997|Action,Thriller|R",
-"Crouching Tiger, Hidden Dragon|2000|Action,Fantasy,Romance|PG-13",
-"Kill Bill: Vol. 1|2003|Action,Crime|R",
-"Baby Driver|2017|Action,Crime|R",
-"Edge of Tomorrow|2014|Action,Sci-Fi|PG-13",
-"The Hunger Games|2012|Action,Adventure,Sci-Fi|PG-13",
-"Heat|1995|Crime,Action,Drama|R",
-"The Departed|2006|Crime,Thriller,Drama|R",
-"The Usual Suspects|1995|Crime,Mystery,Thriller|R",
-"Reservoir Dogs|1992|Crime,Thriller|R",
-"Casino|1995|Crime,Drama|R",
-"Scarface|1983|Crime,Drama|R",
-"Taxi Driver|1976|Crime,Drama|R",
-"Joker|2019|Crime,Drama,Thriller|R",
-"Drive|2011|Crime,Drama,Thriller|R",
-"No Country for Old Men|2007|Crime,Thriller,Drama|R",
-"Fargo|1996|Crime,Comedy,Thriller|R",
-"The Big Lebowski|1998|Comedy,Crime|R",
-"The Wolf of Wall Street|2013|Comedy,Crime,Drama|R",
-"Catch Me If You Can|2002|Crime,Drama,Comedy|PG-13",
-"Ocean's Eleven|2001|Crime,Comedy,Thriller|PG-13",
-"The Sting|1973|Crime,Comedy,Drama|PG",
-"Fight Club|1999|Drama,Thriller|R",
-"Memento|2000|Mystery,Thriller|R",
-"The Prestige|2006|Mystery,Drama,Thriller|PG-13",
-"The Sixth Sense|1999|Mystery,Thriller,Drama|PG-13",
-"Gone Girl|2014|Mystery,Thriller,Drama|R",
-"Shutter Island|2010|Mystery,Thriller|R",
-"Prisoners|2013|Crime,Mystery,Thriller|R",
-"Zodiac|2007|Crime,Mystery,Thriller|R",
-"Chinatown|1974|Mystery,Crime,Drama|R",
-"Knives Out|2019|Mystery,Comedy,Crime|PG-13",
-"Glass Onion|2022|Mystery,Comedy,Crime|PG-13",
-"Clue|1985|Comedy,Mystery,Crime|PG",
-"Sherlock Holmes|2009|Mystery,Action,Adventure|PG-13",
-"Murder on the Orient Express|2017|Mystery,Crime,Drama|PG-13",
-"Rear Window|1954|Mystery,Thriller|PG",
-"Vertigo|1958|Mystery,Thriller,Romance|PG",
-"Psycho|1960|Horror,Thriller,Mystery|R",
-"Interstellar|2014|Sci-Fi,Drama,Adventure|PG-13",
-"Arrival|2016|Sci-Fi,Drama,Mystery|PG-13",
-"Ex Machina|2014|Sci-Fi,Thriller|R",
-"The Martian|2015|Sci-Fi,Adventure,Drama|PG-13",
-"Gravity|2013|Sci-Fi,Thriller|PG-13",
-"District 9|2009|Sci-Fi,Action|R",
-"Minority Report|2002|Sci-Fi,Action,Mystery|PG-13",
-"The Fifth Element|1997|Sci-Fi,Action,Adventure|PG-13",
-"Men in Black|1997|Sci-Fi,Comedy,Action|PG-13",
-"Independence Day|1996|Sci-Fi,Action|PG-13",
-"Dune|2021|Sci-Fi,Adventure|PG-13",
-"Dune: Part Two|2024|Sci-Fi,Adventure|PG-13",
-"2001: A Space Odyssey|1968|Sci-Fi,Adventure|G",
-"Everything Everywhere All at Once|2022|Sci-Fi,Action,Comedy|R",
-"The Truman Show|1998|Comedy,Drama,Sci-Fi|PG",
-"Eternal Sunshine of the Spotless Mind|2004|Romance,Sci-Fi,Drama|R",
-"Her|2013|Romance,Sci-Fi,Drama|R",
-"The Shining|1980|Horror|R",
-"The Exorcist|1973|Horror|R",
-"Halloween|1978|Horror,Thriller|R",
-"A Nightmare on Elm Street|1984|Horror|R",
-"The Thing|1982|Horror,Sci-Fi|R",
-"Poltergeist|1982|Horror|PG",
-"Scream|1996|Horror,Mystery|R",
-"Get Out|2017|Horror,Mystery,Thriller|R",
-"Nope|2022|Horror,Sci-Fi,Mystery|R",
-"A Quiet Place|2018|Horror,Sci-Fi,Thriller|PG-13",
-"The Conjuring|2013|Horror|R",
-"It|2017|Horror|R",
-"Hereditary|2018|Horror,Drama|R",
-"28 Days Later|2002|Horror,Sci-Fi|R",
-"Shaun of the Dead|2004|Comedy,Horror|R",
-"Zombieland|2009|Comedy,Horror,Action|R",
-"Gremlins|1984|Comedy,Horror,Fantasy|PG",
-"Ghostbusters|1984|Comedy,Fantasy|PG",
-"Beetlejuice|1988|Comedy,Fantasy|PG",
-"Groundhog Day|1993|Comedy,Fantasy,Romance|PG",
-"Ferris Bueller's Day Off|1986|Comedy|PG-13",
-"The Breakfast Club|1985|Comedy,Drama|R",
-"Airplane!|1980|Comedy|PG",
-"Monty Python and the Holy Grail|1975|Comedy,Adventure,Fantasy|PG",
-"Caddyshack|1980|Comedy|R",
-"Planes, Trains and Automobiles|1987|Comedy|R",
-"Home Alone|1990|Comedy,Family|PG",
-"Mrs. Doubtfire|1993|Comedy,Family,Drama|PG-13",
-"Dumb and Dumber|1994|Comedy|PG-13",
-"Anchorman: The Legend of Ron Burgundy|2004|Comedy|PG-13",
-"Superbad|2007|Comedy|R",
-"The Hangover|2009|Comedy|R",
-"Step Brothers|2008|Comedy|R",
-"Bridesmaids|2011|Comedy,Romance|R",
-"Mean Girls|2004|Comedy|PG-13",
-"School of Rock|2003|Comedy,Family|PG-13",
-"Elf|2003|Comedy,Family,Fantasy|PG",
-"Napoleon Dynamite|2004|Comedy|PG",
-"Tropic Thunder|2008|Comedy,Action|R",
-"21 Jump Street|2012|Comedy,Action,Crime|R",
-"The Grand Budapest Hotel|2014|Comedy,Drama|R",
-"Barbie|2023|Comedy,Fantasy|PG-13",
-"Jumanji: Welcome to the Jungle|2017|Adventure,Comedy,Action|PG-13",
-"A Knight's Tale|2001|Adventure,Comedy,Romance|PG-13",
-"When Harry Met Sally...|1989|Comedy,Romance|R",
-"Pretty Woman|1990|Comedy,Romance|R",
-"Sleepless in Seattle|1993|Comedy,Romance,Drama|PG",
-"10 Things I Hate About You|1999|Comedy,Romance|PG-13",
-"Crazy Rich Asians|2018|Comedy,Romance|PG-13",
-"Jerry Maguire|1996|Comedy,Drama,Romance|R",
-"The Notebook|2004|Drama,Romance|PG-13",
-"Pride & Prejudice|2005|Drama,Romance|PG",
-"Casablanca|1942|Drama,Romance,War|PG",
-"Edward Scissorhands|1990|Fantasy,Romance,Drama|PG-13",
-"Stardust|2007|Fantasy,Adventure,Romance|PG-13",
-"La La Land|2016|Musical,Romance,Drama|PG-13",
-"Dirty Dancing|1987|Romance,Drama,Musical|PG-13",
-"Grease|1978|Musical,Romance,Comedy|PG",
-"The Greatest Showman|2017|Musical,Drama|PG",
-"Les Miserables|2012|Musical,Drama|PG-13",
-"Chicago|2002|Musical,Crime,Comedy|PG-13",
-"Singin' in the Rain|1952|Musical,Comedy,Romance|G",
-"The Sound of Music|1965|Musical,Family,Drama|G",
-"The Wizard of Oz|1939|Family,Fantasy,Musical|G",
-"It's a Wonderful Life|1946|Drama,Family,Fantasy|PG",
-"Toy Story|1995|Animation,Family,Comedy|G",
-"Toy Story 3|2010|Animation,Family,Comedy|G",
-"Finding Nemo|2003|Animation,Family,Adventure|G",
-"The Incredibles|2004|Animation,Family,Action|PG",
-"Up|2009|Animation,Family,Adventure|PG",
-"WALL-E|2008|Animation,Family,Sci-Fi|G",
-"Inside Out|2015|Animation,Family,Comedy|PG",
-"Coco|2017|Animation,Family,Fantasy,Musical|PG",
-"Ratatouille|2007|Animation,Family,Comedy|G",
-"Monsters, Inc.|2001|Animation,Family,Comedy|G",
-"The Lion King|1994|Animation,Family,Musical|G",
-"Aladdin|1992|Animation,Family,Musical,Fantasy|G",
-"Beauty and the Beast|1991|Animation,Family,Musical,Romance|G",
-"Frozen|2013|Animation,Family,Musical,Fantasy|PG",
-"Moana|2016|Animation,Family,Musical,Adventure|PG",
-"Encanto|2021|Animation,Family,Musical,Fantasy|PG",
-"Zootopia|2016|Animation,Family,Comedy|PG",
-"Shrek|2001|Animation,Family,Comedy,Fantasy|PG",
-"How to Train Your Dragon|2010|Animation,Family,Adventure,Fantasy|PG",
-"Kung Fu Panda|2008|Animation,Family,Action,Comedy|PG",
-"Spirited Away|2001|Animation,Family,Fantasy|PG",
-"My Neighbor Totoro|1988|Animation,Family,Fantasy|G",
-"The Iron Giant|1999|Animation,Family,Sci-Fi|PG",
-"The LEGO Movie|2014|Animation,Family,Comedy|PG",
-"The Nightmare Before Christmas|1993|Animation,Family,Fantasy,Musical|PG",
-"Coraline|2009|Animation,Family,Fantasy|PG",
-"Paddington 2|2017|Family,Comedy,Adventure|PG",
-"The Goonies|1985|Adventure,Family,Comedy|PG",
-"Jumanji|1995|Adventure,Family,Fantasy|PG",
-"Hook|1991|Adventure,Family,Fantasy|PG",
-"The Sandlot|1993|Family,Comedy|PG",
-"Honey, I Shrunk the Kids|1989|Family,Comedy,Sci-Fi|PG",
-"Hocus Pocus|1993|Comedy,Family,Fantasy|PG",
-"The NeverEnding Story|1984|Fantasy,Family,Adventure|PG",
-"Labyrinth|1986|Fantasy,Family,Adventure,Musical|PG",
-"Willow|1988|Fantasy,Adventure|PG",
-"Pan's Labyrinth|2006|Fantasy,Drama,War|R",
-"The Karate Kid|1984|Drama,Family|PG",
-"Rocky|1976|Drama|PG",
-"Creed|2015|Drama|PG-13",
-"Remember the Titans|2000|Drama|PG",
-"Rudy|1993|Drama|PG",
-"Field of Dreams|1989|Drama,Fantasy|PG",
-"Good Will Hunting|1997|Drama|R",
-"Dead Poets Society|1989|Drama|PG",
-"A Beautiful Mind|2001|Drama|PG-13",
-"The Green Mile|1999|Drama,Fantasy,Crime|R",
-"Rain Man|1988|Drama|R",
-"One Flew Over the Cuckoo's Nest|1975|Drama|R",
-"A Few Good Men|1992|Drama,Thriller|R",
-"The Social Network|2010|Drama|PG-13",
-"Whiplash|2014|Drama|R",
-"Oppenheimer|2023|Drama,Thriller|R",
-"Parasite|2019|Thriller,Drama,Comedy|R",
-"Stand by Me|1986|Drama,Adventure|R",
-"Cast Away|2000|Adventure,Drama|PG-13",
-"Apollo 13|1995|Drama,Adventure|PG",
-"Lawrence of Arabia|1962|Adventure,Drama,War|PG",
-"The Revenant|2015|Adventure,Drama,Western|R",
-"Django Unchained|2012|Western,Drama|R",
-"Unforgiven|1992|Western,Drama|R",
-"Tombstone|1993|Western,Action|R",
-"True Grit|2010|Western,Drama|PG-13",
-"The Good, the Bad and the Ugly|1966|Western,Adventure|R",
-"Butch Cassidy and the Sundance Kid|1969|Western,Crime|PG",
-"12 Angry Men|1957|Drama|NR"
-];
-
-// Turn each line into an object the rest of the code can use.
-const MOVIES = RAW.map(line => {
-  const [title, year, genres, rated] = line.split("|");
-  return { id: title + " (" + year + ")", title, year: Number(year), genres: genres.split(","), rated };
-});
-const BY_ID = {};
-MOVIES.forEach((m, i) => { BY_ID[m.id] = i; });
-const GENRES = [...new Set(MOVIES.flatMap(m => m.genres))].sort();
-const RATINGS = ["G", "PG", "PG-13", "R", "NR"];
+const API = "https://api.themoviedb.org/3";          // where movie data comes from
+const POSTERS = "https://image.tmdb.org/t/p/w185";   // where poster images come from
 const DECADES = [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+const RATINGS = ["G", "PG", "PG-13", "R"];
 const PICK_COUNT = 6;
-const MIN_RATED = 3;   // ratings needed before "For you" kicks in
+const MIN_RATED = 3;     // ratings needed before "For you" kicks in
+const MIN_VOTES = 200;   // skip obscure movies almost nobody has rated
+const PAGE_CAP = 100;    // each page is 20 movies, so this is the top 2,000 per filter
 
 /* =========================================================
    2. STATE: everything the app remembers
    ========================================================= */
-const STORAGE_KEY = "movie-night-v1";
+const STORAGE_KEY = "movie-night-v2";
+const KEY_STORAGE = "movie-night-tmdb-key";
 const state = {
-  seen: {},                                             // { "Jaws (1975)": 5, ... }
-  filters: { genres: [], rated: [], from: 1930, to: 2029 },
-  mode: "random",                                       // "random" or "foryou"
-  view: "picks",                                        // "picks" or "seen"
-  picks: [],                                            // the six movies on screen
-  skipped: new Set(),                                   // skipped this visit
-  ratingSlot: null,                                     // which ticket is showing stars
-  newSlots: new Set(),                                  // tickets to animate in
-  query: ""
+  key: "",                                             // your TMDB key
+  keyError: "",
+  checking: false,                                     // true while TMDB is checking a new key
+  seen: {},                                            // { 578: { id, stars, title, year, genres, poster } }
+  filters: { genres: [], from: 1930, to: 2029, maxRated: "" },
+  mode: "random",                                      // "random" or "foryou"
+  view: "picks",                                       // "picks" or "seen"
+  genres: [],                                          // genre list from TMDB: [{ id, name }]
+  picks: [],                                           // six slots: a movie, null (loading) or "none"
+  skipped: new Set(),
+  ratingSlot: null,
+  newSlots: new Set(),
+  query: "",
+  results: [],
+  error: ""
 };
+const known = {};   // every movie we have shown, by id, so a star tap can find it
 
 // Saved in this browser only. Each device keeps its own list.
 function load() {
   try {
+    state.key = localStorage.getItem(KEY_STORAGE) || "";
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
     if (saved.seen) state.seen = saved.seen;
     if (saved.filters) state.filters = Object.assign(state.filters, saved.filters);
@@ -519,103 +272,257 @@ function load() {
 }
 function save() {
   try {
+    localStorage.setItem(KEY_STORAGE, state.key);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ seen: state.seen, filters: state.filters, mode: state.mode }));
   } catch (e) {}
 }
 
 /* =========================================================
-   3. PICKING MOVIES
+   3. TALKING TO THE MOVIE DATABASE
    ========================================================= */
-function matchesFilters(m) {
-  const f = state.filters;
-  if (f.genres.length && !m.genres.some(g => f.genres.includes(g))) return false;
-  if (f.rated.length && !f.rated.includes(m.rated)) return false;
-  return m.year >= f.from && m.year <= f.to;
+// Ask TMDB a question and get the answer back as data.
+async function api(path, params) {
+  const url = new URL(API + path);
+  Object.entries(params || {}).forEach(([name, value]) => url.searchParams.set(name, value));
+  const options = {};
+  // TMDB gives you two credentials. The short "API Key" goes in the address;
+  // the long "Read Access Token" goes in a header. Either one works here.
+  if (state.key.length > 40) options.headers = { Authorization: "Bearer " + state.key };
+  else url.searchParams.set("api_key", state.key);
+  const res = await fetch(url, options);
+  if (res.status === 401) { const e = new Error("bad key"); e.badKey = true; throw e; }
+  if (!res.ok) throw new Error("TMDB answered with error " + res.status);
+  return res.json();
 }
-function unseenMatches() {
-  return MOVIES.filter(m => matchesFilters(m) && !(m.id in state.seen));
+// Keep only the parts of a TMDB movie that this app uses.
+function normalize(r) {
+  return {
+    id: r.id,
+    title: r.title || "Untitled",
+    year: Number((r.release_date || "").slice(0, 4)) || 0,
+    genres: r.genre_ids || [],
+    poster: r.poster_path || "",
+    overview: r.overview || "",
+    vote: r.vote_average || 0
+  };
 }
-// Movies that could fill an empty slot right now.
-function pool() {
-  const out = [];
-  MOVIES.forEach((m, i) => {
-    if (matchesFilters(m) && !(m.id in state.seen) && !state.picks.includes(i) && !state.skipped.has(i)) out.push(i);
-  });
-  return out;
+function genreName(id) {
+  const g = state.genres.find(x => x.id === id);
+  return g ? g.name : "";
 }
 
-// Your taste: for each genre and decade, how far above or below 3 stars you rate it.
+/* =========================================================
+   4. YOUR TASTE
+   For each genre and decade: how far above or below 3 stars you rate it.
+   ========================================================= */
 function taste() {
   const genre = {}, decade = {};
   const add = (bucket, key, stars) => {
     bucket[key] = bucket[key] || { sum: 0, n: 0 };
     bucket[key].sum += stars; bucket[key].n += 1;
   };
-  for (const id in state.seen) {
-    const m = MOVIES[BY_ID[id]];
-    if (!m) continue;
-    m.genres.forEach(g => add(genre, g, state.seen[id]));
-    add(decade, Math.floor(m.year / 10) * 10, state.seen[id]);
-  }
+  Object.values(state.seen).forEach(m => {
+    (m.genres || []).forEach(g => add(genre, g, m.stars));
+    if (m.year) add(decade, Math.floor(m.year / 10) * 10, m.stars);
+  });
   return { genre, decade };
 }
 // The +1.5 keeps one lucky rating from dominating.
 function lean(entry) { return entry ? (entry.sum - 3 * entry.n) / (entry.n + 1.5) : 0; }
 function score(m, t) {
-  const g = m.genres.reduce((total, name) => total + lean(t.genre[name]), 0) / m.genres.length;
-  return g + 0.5 * lean(t.decade[Math.floor(m.year / 10) * 10]);
+  const g = m.genres.length ? m.genres.reduce((total, id) => total + lean(t.genre[id]), 0) / m.genres.length : 0;
+  return g + 0.5 * lean(t.decade[Math.floor(m.year / 10) * 10]) + (m.because ? 0.8 : 0);
 }
 function reason(m, t) {
+  if (m.because) return "Because you liked " + m.because;
   let best = null, bestLean = 0.15;
-  m.genres.forEach(g => { const l = lean(t.genre[g]); if (l > bestLean) { bestLean = l; best = g; } });
-  if (best) return "Because you rate " + best + " highly";
+  m.genres.forEach(id => { const l = lean(t.genre[id]); if (l > bestLean) { bestLean = l; best = id; } });
+  if (best && genreName(best)) return "Because you rate " + genreName(best) + " highly";
   const dec = Math.floor(m.year / 10) * 10;
   if (lean(t.decade[dec]) > 0.15) return "You like movies from the " + dec + "s";
   return "A change of pace";
 }
 function tasteOn() { return state.mode === "foryou" && Object.keys(state.seen).length >= MIN_RATED; }
-
-function draw() {
-  let p = pool();
-  if (!p.length && state.skipped.size) { state.skipped.clear(); p = pool(); }
-  if (!p.length) return null;
-  if (tasteOn()) {
-    const t = taste();
-    let best = null, bestScore = -Infinity;
-    p.forEach(i => {
-      const s = score(MOVIES[i], t) + Math.random() * 0.6;   // a little luck keeps it fresh
-      if (s > bestScore) { bestScore = s; best = i; }
-    });
-    return best;
-  }
-  return p[Math.floor(Math.random() * p.length)];
-}
-function dealAll() {
-  state.picks = [];
-  state.ratingSlot = null;
-  for (let s = 0; s < PICK_COUNT; s++) { state.picks.push(draw()); state.newSlots.add(s); }
-}
-function replaceSlot(slot) {
-  state.picks[slot] = null;
-  state.picks[slot] = draw();
-  state.newSlots.add(slot);
-  if (state.ratingSlot === slot) state.ratingSlot = null;
-}
-function markSeen(i, stars) {
-  state.seen[MOVIES[i].id] = stars;
-  const slot = state.picks.indexOf(i);
-  if (slot !== -1) replaceSlot(slot);
-  save();
+function favoriteGenres(t) {
+  const ids = Object.keys(t.genre).map(Number);
+  return {
+    liked: ids.filter(id => lean(t.genre[id]) > 0.15).sort((a, b) => lean(t.genre[b]) - lean(t.genre[a])).slice(0, 3),
+    disliked: ids.filter(id => lean(t.genre[id]) < -0.6).slice(0, 3)
+  };
 }
 
 /* =========================================================
-   4. DRAWING THE SCREEN
+   5. PICKING MOVIES
+   The app keeps a "pool" of movies fetched for the current filters
+   and deals tickets from it. When the pool runs low, it fetches more.
+   ========================================================= */
+let pool = [];
+let fetched = new Set();   // which result pages we already asked for
+let totalPages = 0;
+let recsLoaded = false;
+let generation = 0;        // goes up every time filters change, so slow old answers get ignored
+
+function discoverParams() {
+  const f = state.filters;
+  const p = {
+    include_adult: "false", include_video: "false", language: "en-US",
+    sort_by: "popularity.desc", "vote_count.gte": String(MIN_VOTES),
+    "primary_release_date.gte": f.from + "-01-01",
+    "primary_release_date.lte": f.to + "-12-31"
+  };
+  if (f.maxRated) { p.certification_country = "US"; p["certification.lte"] = f.maxRated; }
+  if (f.genres.length) {
+    p.with_genres = f.genres.join("|");                 // | means "any of these"
+  } else if (tasteOn()) {
+    const fav = favoriteGenres(taste());                // no genre chosen: lean on your favorites
+    if (fav.liked.length) p.with_genres = fav.liked.join("|");
+    if (fav.disliked.length) p.without_genres = fav.disliked.join(",");
+  }
+  return p;
+}
+function addToPool(results, because) {
+  results.forEach(r => {
+    const m = normalize(r);
+    if (!m.year || state.seen[m.id] || pool.some(x => x.id === m.id)) return;
+    if (because) m.because = because;
+    pool.push(m);
+    known[m.id] = m;
+  });
+}
+async function loadPage(page) {
+  const gen = generation;
+  fetched.add(page);
+  const data = await api("/discover/movie", Object.assign(discoverParams(), { page: String(page) }));
+  if (gen !== generation) return;
+  totalPages = Math.max(1, Math.min(data.total_pages || 1, PAGE_CAP));
+  addToPool(data.results || []);
+}
+// Fetch one more random page. Returns false when there is nothing left to fetch.
+async function loadMore() {
+  if (!fetched.size) { await loadPage(1); return true; }
+  const left = [];
+  for (let p = 1; p <= totalPages; p++) if (!fetched.has(p)) left.push(p);
+  if (!left.length) return false;
+  await loadPage(left[Math.floor(Math.random() * left.length)]);
+  return true;
+}
+// "For you" extra: ask TMDB what people who liked your 4 and 5 star movies also liked.
+async function loadRecommendations() {
+  if (recsLoaded || !tasteOn() || state.filters.maxRated) return;
+  recsLoaded = true;
+  const gen = generation, f = state.filters;
+  const favorites = Object.values(state.seen).filter(m => m.stars >= 4).sort(() => Math.random() - 0.5).slice(0, 4);
+  await Promise.all(favorites.map(async fav => {
+    try {
+      const data = await api("/movie/" + fav.id + "/recommendations", { language: "en-US", page: "1" });
+      if (gen !== generation) return;
+      const fits = (data.results || []).filter(r => {
+        const year = Number((r.release_date || "").slice(0, 4));
+        if (r.adult || (r.vote_count || 0) < MIN_VOTES || year < f.from || year > f.to) return false;
+        return !f.genres.length || (r.genre_ids || []).some(id => f.genres.includes(id));
+      });
+      addToPool(fits, fav.title);
+    } catch (e) { /* recommendations are a bonus; picks still work without them */ }
+  }));
+}
+function candidates() {
+  return pool.filter(m => !state.seen[m.id] && !state.skipped.has(m.id) && !state.picks.some(p => p && p.id === m.id));
+}
+function drawFrom(list) {
+  if (!list.length) return null;
+  if (tasteOn()) {
+    const t = taste();
+    let best = null, bestScore = -Infinity;
+    list.forEach(m => {
+      const s = score(m, t) + Math.random() * 0.6;      // a little luck keeps it fresh
+      if (s > bestScore) { bestScore = s; best = m; }
+    });
+    return best;
+  }
+  return list[Math.floor(Math.random() * list.length)];
+}
+// Fill every empty slot with a movie.
+async function fill() {
+  const gen = generation;
+  for (let slot = 0; slot < PICK_COUNT; slot++) {
+    if (state.picks[slot]) continue;
+    let tries = 0;
+    while (candidates().length < 12 && tries < 3) {
+      tries++;
+      const more = await loadMore();
+      if (gen !== generation) return;
+      if (!more) break;
+    }
+    if (!candidates().length && state.skipped.size) state.skipped.clear();
+    state.picks[slot] = drawFrom(candidates()) || "none";
+    state.newSlots.add(slot);
+  }
+}
+function fail(e) {
+  if (e && e.badKey) {
+    state.key = ""; save();
+    state.keyError = "TMDB did not accept that key. Check that you copied all of it, then paste it again.";
+  } else {
+    state.error = "Could not reach the movie database. Check your internet connection (some work networks block movie sites), then reload this page.";
+  }
+  state.picks = state.picks.map(p => p || "none");
+}
+// Start over with a fresh pool. Used at startup and whenever filters or mode change.
+async function dealAll() {
+  generation++;
+  const gen = generation;
+  pool = []; fetched = new Set(); totalPages = 0; recsLoaded = false;
+  state.picks = new Array(PICK_COUNT).fill(null);
+  state.ratingSlot = null; state.error = "";
+  render();
+  try {
+    await loadPage(1);
+    if (gen !== generation) return;
+    const extra = [];
+    for (let p = 2; p <= totalPages; p++) extra.push(p);
+    extra.sort(() => Math.random() - 0.5);
+    await Promise.all(extra.slice(0, 2).map(loadPage).concat(loadRecommendations()));
+    if (gen !== generation) return;
+    await fill();
+  } catch (e) { if (gen !== generation) return; fail(e); }
+  if (gen === generation) render();
+}
+// Swap out every ticket using the pool we already have.
+async function dealNew() {
+  state.picks.forEach(p => { if (p && p.id) state.skipped.add(p.id); });
+  state.picks = new Array(PICK_COUNT).fill(null);
+  state.ratingSlot = null; state.error = "";
+  await refill();
+}
+async function replaceSlot(slot) {
+  state.picks[slot] = null;
+  if (state.ratingSlot === slot) state.ratingSlot = null;
+  await refill();
+}
+async function refill() {
+  const gen = generation;
+  render();
+  try { await fill(); } catch (e) { if (gen !== generation) return; fail(e); }
+  if (gen === generation) render();
+}
+function markSeen(id, stars) {
+  const m = known[id] || state.seen[id];
+  if (!m) return;
+  state.seen[id] = { id: m.id, stars, title: m.title, year: m.year, genres: m.genres, poster: m.poster };
+  save();
+  const slot = state.picks.findIndex(p => p && p.id === id);
+  if (slot !== -1) replaceSlot(slot); else render();
+}
+
+/* =========================================================
+   6. DRAWING THE SCREEN
    ========================================================= */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const genreNames = m => (m.genres || []).map(genreName).filter(Boolean);
 
-function starsHTML(i, value) {
-  let h = '<span class="stars" data-i="' + i + '" role="group" aria-label="Rate ' + esc(MOVIES[i].title) + '">';
+function starsHTML(m, value) {
+  let h = '<span class="stars" data-id="' + m.id + '" role="group" aria-label="Rate ' + esc(m.title) + '">';
   for (let n = 1; n <= 5; n++) {
     h += '<button type="button" data-star="' + n + '" class="' + (n <= value ? "on" : "") + '" aria-label="' + n + (n === 1 ? " star" : " stars") + '">&#9733;</button>';
   }
@@ -624,25 +531,46 @@ function starsHTML(i, value) {
 
 function renderFilters() {
   const f = state.filters;
-  const chip = (attr, val, on) => '<button type="button" class="chip" data-' + attr + '="' + val + '" aria-pressed="' + on + '">' + val + "</button>";
-  const opts = (sel, end) => DECADES.map(d => {
+  const decadeOptions = (selected, end) => DECADES.map(d => {
     const v = end ? d + 9 : d;
-    return '<option value="' + v + '"' + (v === sel ? " selected" : "") + ">" + d + "s</option>";
+    return '<option value="' + v + '"' + (v === selected ? " selected" : "") + ">" + d + "s</option>";
   }).join("");
-  const active = f.genres.length || f.rated.length || f.from !== 1930 || f.to !== 2029;
+  const ratedOptions = '<option value="">Any rating</option>' + RATINGS.map(r =>
+    '<option value="' + r + '"' + (r === f.maxRated ? " selected" : "") + ">" + r + (r === "G" ? " only" : " or milder") + "</option>").join("");
+  const active = f.genres.length || f.maxRated || f.from !== 1930 || f.to !== 2029;
   $("filters").innerHTML =
-    '<div class="row"><span class="label">Genre</span>' + GENRES.map(g => chip("genre", g, f.genres.includes(g))).join("") + "</div>" +
+    '<div class="row"><span class="label">Genre</span>' + state.genres.map(g =>
+      '<button type="button" class="chip" data-genre="' + g.id + '" aria-pressed="' + f.genres.includes(g.id) + '">' + esc(g.name) + "</button>").join("") + "</div>" +
     '<div class="row"><span class="label">Years</span>' +
-      '<select id="from" aria-label="From decade">' + opts(f.from, false) + "</select><span>to</span>" +
-      '<select id="to" aria-label="To decade">' + opts(f.to, true) + "</select></div>" +
-    '<div class="row"><span class="label">Rated</span>' + RATINGS.map(r => chip("rated", r, f.rated.includes(r))).join("") +
+      '<select id="from" aria-label="From decade">' + decadeOptions(f.from, false) + "</select><span>to</span>" +
+      '<select id="to" aria-label="To decade">' + decadeOptions(f.to, true) + "</select></div>" +
+    '<div class="row"><span class="label">Rated</span><select id="maxRated" aria-label="Highest rating allowed">' + ratedOptions + "</select>" +
       (active ? '<button type="button" class="link" data-act="clear" style="margin-left:auto">Clear filters</button>' : "") + "</div>";
 }
 
+function ticketHTML(m, slot, t) {
+  const actions = state.ratingSlot === slot
+    ? '<span class="t-ask">How was it?</span>' + starsHTML(m, 0) +
+      '<button type="button" class="t-btn ghost" data-act="cancel">Cancel</button>'
+    : '<button type="button" class="t-btn" data-act="seen" data-slot="' + slot + '">Seen it</button>' +
+      '<button type="button" class="t-btn ghost" data-act="skip" data-slot="' + slot + '">Skip</button>';
+  const poster = m.poster
+    ? '<img class="t-poster" src="' + POSTERS + esc(m.poster) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+    : '<div class="t-poster"></div>';
+  return '<article class="ticket' + (state.newSlots.has(slot) ? " new" : "") + '">' + poster +
+    '<div class="t-main">' +
+      (t ? '<p class="t-reason">' + esc(reason(m, t)) + "</p>" : "") +
+      '<h3 class="t-title">' + esc(m.title) + "</h3>" +
+      '<p class="t-genres">' + esc(genreNames(m).join(" · ")) + "</p>" +
+      '<p class="t-over">' + esc(m.overview) + "</p>" +
+      '<div class="t-actions">' + actions + "</div>" +
+    "</div>" +
+    '<div class="t-stub"><span class="t-year">' + m.year + "</span>" +
+      (m.vote ? '<span class="t-score"><b>' + m.vote.toFixed(1) + "</b>of 10</span>" : "") + "</div>" +
+  "</article>";
+}
 function renderPicks() {
   const t = tasteOn() ? taste() : null;
-  const left = unseenMatches().length;
-  $("count").textContent = left + (left === 1 ? " unseen movie matches" : " unseen movies match");
   $("mode-random").setAttribute("aria-pressed", state.mode === "random");
   $("mode-foryou").setAttribute("aria-pressed", state.mode === "foryou");
 
@@ -653,63 +581,57 @@ function renderPicks() {
     note.textContent = "Rate " + (MIN_RATED - rated) + " more " + (MIN_RATED - rated === 1 ? "movie" : "movies") +
       " to turn on suggestions. Until then these picks are random.";
   } else { note.hidden = true; }
+  $("error").hidden = !state.error;
+  $("error").textContent = state.error;
 
-  $("picks").innerHTML = state.picks.map((i, slot) => {
-    if (i === null) return '<article class="ticket empty">No more unseen movies match these filters.</article>';
-    const m = MOVIES[i];
-    const actions = state.ratingSlot === slot
-      ? '<span class="t-ask">How was it?</span>' + starsHTML(i, 0) +
-        '<button type="button" class="t-btn ghost" data-act="cancel">Cancel</button>'
-      : '<button type="button" class="t-btn" data-act="seen" data-slot="' + slot + '">Seen it</button>' +
-        '<button type="button" class="t-btn ghost" data-act="skip" data-slot="' + slot + '">Skip</button>';
-    return '<article class="ticket' + (state.newSlots.has(slot) ? " new" : "") + '">' +
-      '<div class="t-main">' +
-        (t ? '<p class="t-reason">' + esc(reason(m, t)) + "</p>" : "") +
-        '<h3 class="t-title">' + esc(m.title) + "</h3>" +
-        '<p class="t-genres">' + m.genres.join(" · ") + "</p>" +
-        '<div class="t-actions">' + actions + "</div>" +
-      "</div>" +
-      '<div class="t-stub"><span class="t-year">' + m.year + '</span><span class="t-rated">' + m.rated + "</span></div>" +
-    "</article>";
+  $("picks").innerHTML = state.picks.map((m, slot) => {
+    if (m === null) return '<article class="ticket empty">Dealing…</article>';
+    if (m === "none") return '<article class="ticket empty">No more unseen movies match these filters.</article>';
+    return ticketHTML(m, slot, t);
   }).join("");
   state.newSlots.clear();
 }
 
-function renderResults() {
-  const q = state.query.trim().toLowerCase();
-  if (!q) { $("results").innerHTML = ""; return; }
-  const hits = [];
-  MOVIES.forEach((m, i) => { if (m.title.toLowerCase().includes(q) && hits.length < 6) hits.push(i); });
-  $("results").innerHTML = hits.length ? hits.map(i => rowHTML(i, false)).join("")
-    : '<li><span class="li-meta">No match in the catalog.</span></li>';
+function rowHTML(m, withRemove) {
+  const saved = state.seen[m.id];
+  const meta = [m.year || "", genreNames(m).join(", ")].filter(Boolean).join(" · ");
+  return '<li><div><div class="li-title">' + esc(m.title) + '</div><div class="li-meta">' + esc(meta) + "</div></div>" +
+    '<div class="li-right">' + starsHTML(m, saved ? saved.stars : 0) +
+    (withRemove ? '<button type="button" class="link" data-act="unsee" data-id="' + m.id + '">Remove</button>' : "") + "</div></li>";
 }
-function rowHTML(i, withRemove) {
-  const m = MOVIES[i];
-  return "<li><div><div class=\"li-title\">" + esc(m.title) + "</div>" +
-    '<div class="li-meta">' + m.year + " · " + m.genres.join(", ") + " · " + m.rated + "</div></div>" +
-    '<div class="li-right">' + starsHTML(i, state.seen[m.id] || 0) +
-    (withRemove ? '<button type="button" class="link" data-act="unsee" data-i="' + i + '">Remove</button>' : "") + "</div></li>";
+function renderResults() {
+  if (!state.query.trim()) { $("results").innerHTML = ""; return; }
+  $("results").innerHTML = state.results.length ? state.results.map(m => rowHTML(m, false)).join("")
+    : '<li><span class="li-meta">No match yet. Keep typing, or check the spelling.</span></li>';
 }
 function renderSeen() {
-  const ids = Object.keys(state.seen).filter(id => id in BY_ID);
-  ids.sort((a, b) => state.seen[b] - state.seen[a] || a.localeCompare(b));
-  $("seen-title").textContent = "Seen (" + ids.length + ")";
-  $("seen-list").innerHTML = ids.length ? ids.map(id => rowHTML(BY_ID[id], true)).join("")
+  const list = Object.values(state.seen).sort((a, b) => b.stars - a.stars || a.title.localeCompare(b.title));
+  $("seen-title").textContent = "Seen (" + list.length + ")";
+  $("seen-list").innerHTML = list.length ? list.map(m => rowHTML(m, true)).join("")
     : '<li><span class="li-meta">Nothing rated yet. Tap "Seen it" on a pick, or search above.</span></li>';
 
   const t = taste();
-  const rows = Object.keys(t.genre).map(g => ({ g, avg: t.genre[g].sum / t.genre[g].n, n: t.genre[g].n }))
-    .sort((a, b) => b.avg - a.avg || b.n - a.n).slice(0, 6);
+  const rows = Object.keys(t.genre).map(id => ({ name: genreName(Number(id)), avg: t.genre[id].sum / t.genre[id].n, n: t.genre[id].n }))
+    .filter(r => r.name).sort((a, b) => b.avg - a.avg || b.n - a.n).slice(0, 6);
   $("taste-sub").textContent = rows.length ? "Your average rating in the genres you rate highest."
     : "Rate a few movies and your favorite genres show up here.";
   $("taste").innerHTML = rows.map(r =>
-    "<span>" + r.g + '</span><span class="bar"><i style="width:' + (r.avg / 5 * 100) + '%"></i></span>' +
+    "<span>" + esc(r.name) + '</span><span class="bar"><i style="width:' + (r.avg / 5 * 100) + '%"></i></span>' +
     '<span class="num">' + r.avg.toFixed(1) + " ★ · " + r.n + " rated</span>").join("");
   renderResults();
 }
 function render() {
-  $("view-picks").hidden = state.view !== "picks";
-  $("view-seen").hidden = state.view !== "seen";
+  const needKey = !state.key || state.checking;
+  $("view-setup").hidden = !needKey;
+  $("tabs").hidden = needKey;
+  $("change-key").hidden = needKey;
+  $("view-picks").hidden = needKey || state.view !== "picks";
+  $("view-seen").hidden = needKey || state.view !== "seen";
+  if (needKey) {
+    $("key-error").hidden = !state.keyError && !state.checking;
+    $("key-error").textContent = state.checking ? "Checking your key…" : state.keyError;
+    return;
+  }
   $("tab-picks").setAttribute("aria-pressed", state.view === "picks");
   $("tab-seen").setAttribute("aria-pressed", state.view === "seen");
   $("tab-seen").textContent = "Seen (" + Object.keys(state.seen).length + ")";
@@ -717,7 +639,7 @@ function render() {
 }
 
 /* =========================================================
-   5. REACTING TO CLICKS
+   7. REACTING TO CLICKS AND TYPING
    ========================================================= */
 function toggle(list, value) {
   const at = list.indexOf(value);
@@ -728,37 +650,74 @@ document.addEventListener("click", e => {
   if (!el) return;
   const d = el.dataset;
 
-  if (d.star) {                                   // a star was tapped
-    const i = Number(el.closest("[data-i]").dataset.i);
-    markSeen(i, Number(d.star));
-  } else if (d.view) { state.view = d.view;
-  } else if (d.mode) { state.mode = d.mode; save(); dealAll();
-  } else if (d.genre) { toggle(state.filters.genres, d.genre); save(); dealAll();
-  } else if (d.rated) { toggle(state.filters.rated, d.rated); save(); dealAll();
-  } else if (d.act === "deal") { dealAll();
-  } else if (d.act === "clear") { state.filters = { genres: [], rated: [], from: 1930, to: 2029 }; save(); dealAll();
-  } else if (d.act === "seen") { state.ratingSlot = Number(d.slot);
-  } else if (d.act === "cancel") { state.ratingSlot = null;
-  } else if (d.act === "skip") { const s = Number(d.slot); state.skipped.add(state.picks[s]); replaceSlot(s);
-  } else if (d.act === "unsee") { delete state.seen[MOVIES[Number(d.i)].id]; save();
-  } else { return; }
+  if (d.star) { markSeen(Number(el.closest("[data-id]").dataset.id), Number(d.star)); return; }
+  if (d.mode) { state.mode = d.mode; save(); dealAll(); return; }
+  if (d.genre) { toggle(state.filters.genres, Number(d.genre)); save(); dealAll(); return; }
+  if (d.act === "clear") { state.filters = { genres: [], from: 1930, to: 2029, maxRated: "" }; save(); dealAll(); return; }
+  if (d.act === "deal") { dealNew(); return; }
+  if (d.act === "skip") { const s = Number(d.slot); if (state.picks[s] && state.picks[s].id) state.skipped.add(state.picks[s].id); replaceSlot(s); return; }
+
+  if (d.view) state.view = d.view;
+  else if (d.act === "seen") state.ratingSlot = Number(d.slot);
+  else if (d.act === "cancel") state.ratingSlot = null;
+  else if (d.act === "unsee") { delete state.seen[d.id]; save(); }
+  else if (d.act === "save-key") { saveKey(); return; }
+  else if (d.act === "change-key") { state.key = ""; state.keyError = ""; save(); }
+  else return;
   render();
 });
 document.addEventListener("change", e => {
-  if (e.target.id !== "from" && e.target.id !== "to") return;
-  const f = state.filters;
-  f[e.target.id] = Number(e.target.value);
-  if (f.from > f.to) { if (e.target.id === "from") f.to = f.from + 9; else f.from = f.to - 9; }
-  save(); dealAll(); render();
+  const id = e.target.id, f = state.filters;
+  if (id === "maxRated") f.maxRated = e.target.value;
+  else if (id === "from" || id === "to") {
+    f[id] = Number(e.target.value);
+    if (f.from > f.to) { if (id === "from") f.to = f.from + 9; else f.from = f.to - 9; }
+  } else return;
+  save(); dealAll();
 });
-$("search").addEventListener("input", e => { state.query = e.target.value; renderResults(); });
+
+// Search waits until you pause typing, so it doesn't ask TMDB on every keystroke.
+let searchTimer = null, searchCount = 0;
+$("search").addEventListener("input", e => {
+  state.query = e.target.value;
+  clearTimeout(searchTimer);
+  if (!state.query.trim()) { state.results = []; renderResults(); return; }
+  searchTimer = setTimeout(runSearch, 350);
+});
+async function runSearch() {
+  const mine = ++searchCount;
+  try {
+    const data = await api("/search/movie", { query: state.query.trim(), include_adult: "false", language: "en-US", page: "1" });
+    if (mine !== searchCount) return;
+    state.results = (data.results || []).slice(0, 8).map(normalize);
+    state.results.forEach(m => { known[m.id] = m; });
+  } catch (e) { state.results = []; }
+  renderResults();
+}
+
+function saveKey() {
+  const typed = $("key").value.trim();
+  if (!typed) { state.keyError = "Paste your key in the box first."; render(); return; }
+  state.key = typed; state.keyError = ""; state.checking = true; save();
+  start();
+}
+$("key-form").addEventListener("submit", e => { e.preventDefault(); saveKey(); });   // pressing Enter
 
 /* =========================================================
-   6. START
+   8. START
    ========================================================= */
+async function start() {
+  render();
+  if (!state.key) return;
+  try {
+    const data = await api("/genre/movie/list", { language: "en" });   // also proves the key works
+    state.genres = data.genres || [];
+  } catch (e) { state.checking = false; fail(e); render(); return; }
+  state.checking = false;
+  dealAll();
+}
 load();
-dealAll();
-render();
+start();
 </script>
 </body>
 </html>
