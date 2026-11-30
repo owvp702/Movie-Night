@@ -227,6 +227,10 @@ footer img { height: 14px; width: auto; }
 /* =========================================================
    1. SETTINGS
    ========================================================= */
+// To share the app, paste your TMDB API key between the quotes on the next line.
+// Leave it empty and the app asks each person for their own key instead.
+const BUILT_IN_KEY = "";
+
 const API = "https://api.themoviedb.org/3";          // where movie data comes from
 const POSTERS = "https://image.tmdb.org/t/p/w185";   // where poster images come from
 const DECADES = [1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
@@ -263,12 +267,12 @@ const known = {};   // every movie we have shown, by id, so a star tap can find 
 // Saved in this browser only. Each device keeps its own list.
 function load() {
   try {
-    state.key = localStorage.getItem(KEY_STORAGE) || "";
+    state.key = BUILT_IN_KEY || localStorage.getItem(KEY_STORAGE) || "";
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
     if (saved.seen) state.seen = saved.seen;
     if (saved.filters) state.filters = Object.assign(state.filters, saved.filters);
     if (saved.mode) state.mode = saved.mode;
-  } catch (e) { /* storage unavailable: the app still works, it just won't remember */ }
+  } catch (e) { state.key = state.key || BUILT_IN_KEY; /* storage unavailable: the app still works, it just won't remember */ }
 }
 function save() {
   try {
@@ -624,7 +628,7 @@ function render() {
   const needKey = !state.key || state.checking;
   $("view-setup").hidden = !needKey;
   $("tabs").hidden = needKey;
-  $("change-key").hidden = needKey;
+  $("change-key").hidden = needKey || Boolean(BUILT_IN_KEY);
   $("view-picks").hidden = needKey || state.view !== "picks";
   $("view-seen").hidden = needKey || state.view !== "seen";
   if (needKey) {
